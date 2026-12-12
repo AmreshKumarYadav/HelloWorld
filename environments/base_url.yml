@@ -1,0 +1,5 @@
+name: base_url
+variables:
+  - name: apiurl
+    value: https://api.eventhub.rahulshettyacademy.com/api
+    description: ""

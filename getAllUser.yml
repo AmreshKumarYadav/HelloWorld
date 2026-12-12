@@ -5,7 +5,15 @@ info:
 
 http:
   method: GET
-  url: https://jsonplaceholder.typicode.com/users
+  url: http://216.10.245.166/Library/GetBook.php?ID=bcd227
+  params:
+    - name: ID
+      value: bcd227
+      type: query
+  body:
+    type: json
+    data: |+
+      
   auth: inherit
 
 settings:

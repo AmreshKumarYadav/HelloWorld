@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: PUT https://jsonplaceholder.typicode.com/posts/101
+  url: https://jsonplaceholder.typicode.com/users
   auth: inherit
 
 settings:

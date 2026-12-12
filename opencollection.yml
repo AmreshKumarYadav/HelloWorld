@@ -2,6 +2,22 @@ opencollection: 1.0.0
 
 info:
   name: Sample API Collection
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIzLCJlbWFpbCI6InN0dWRlbnRAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTcwNDQxOTEsImV4cCI6MTc5NzY0ODk5MX0.qaoTkkdM6tNuIWjc6vViQvp3xjYiH6nlLrPTdDBQUnE
 bundled: false
 extensions:
   bruno:
