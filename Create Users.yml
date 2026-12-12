@@ -1,0 +1,37 @@
+info:
+  name: Create Users
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: https://echo.iserbruno.com
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Status code should be 200", function() {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        // test("Response should contain 10 users", function() {
+        //   const users = res.getBody();
+        //   expect(users).to.be.an("array");
+        //   expect(users).to.have.lengthOf(10);
+        // });
+
+        // test("Verify first user", function() {
+        //   const users = res.getBody();
+        //   expect(users[0].name).to.equal("Leanne Graham");
+        //   expect(users[0].id).to.equal(1);
+        // });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: This request retrieves a list of users from the JSONPlaceholder API.
