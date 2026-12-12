@@ -1,16 +1,11 @@
 name: Bruno API Tests
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
-      - feature/*
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch:
-  schedule:
-    - cron: '0 2 * * *'
+      - feature/test
 
 jobs:
   api-tests:
@@ -23,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
 
       - name: Install Bruno CLI
         run: npm install -g @usebruno/cli
@@ -31,14 +26,18 @@ jobs:
       - name: Verify Installation
         run: bru --version
 
+      - name: Show Repository Structure
+        run: |
+          pwd
+          find . -type f
+
       - name: Run Bruno Collection
         run: |
-          cd "bruno/Sample API Collection"
           bru run .
 
-      - name: Upload Test Results
+      - name: Upload Results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bruno-test-results
+          name: bruno-results
           path: .
