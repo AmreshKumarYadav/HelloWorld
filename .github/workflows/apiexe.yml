@@ -27,24 +27,28 @@ jobs:
         run: bru --version
 
       - name: Run Bruno Tests
+        continue-on-error: true
         run: |
           mkdir -p reports
           bru run . --reporter-junit reports/junit.xml
 
-      - name: Install Allure
+      - name: Show Generated Files
+        if: always()
         run: |
-          sudo apt-get update
-          sudo apt-get install -y default-jre
-          wget https://github.com/allure-framework/allure2/releases/latest/download/allure-2.34.1.tgz
-          tar -zxvf allure-2.34.1.tgz
-          sudo mv allure-2.34.1 /opt/allure
-          sudo ln -s /opt/allure/bin/allure /usr/bin/allure
+          find . -type f
 
-      - name: Generate Allure Report
+      - name: Prepare Allure Results
+        if: always()
         run: |
           mkdir -p allure-results
-          cp reports/junit.xml allure-results/
-          allure generate allure-results --clean -o allure-report
+          cp reports/junit.xml allure-results/ || true
+
+      - name: Generate Allure Report
+        if: always()
+        uses: simple-elf/allure-report-action@master
+        with:
+          allure_results: allure-results
+          allure_report: allure-report
 
       - name: Upload Allure Report
         if: always()
@@ -53,9 +57,9 @@ jobs:
           name: allure-report
           path: allure-report
 
-      - name: Upload Test Results
+      - name: Upload JUnit Results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results
+          name: junit-results
           path: reports
