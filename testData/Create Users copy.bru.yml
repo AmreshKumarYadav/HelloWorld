@@ -15,6 +15,11 @@ http:
       }
 
 runtime:
+  variables:
+    - name: name
+      value: ABC
+    - name: job
+      value: TEST
   scripts:
     - type: tests
       code: |-
